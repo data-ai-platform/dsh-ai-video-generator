@@ -1,12 +1,14 @@
 # AI Video Generator
 
-[简体中文](https://github.com/data-ai-platform/dsh-ai-video-generator/blob/main/README.zh.md) · [Watch the 6-second NOVA preview with sound](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/nova-preview.mp4)
+[简体中文](https://github.com/data-ai-platform/dsh-ai-video-generator/blob/main/README.zh.md) · [Watch ZEST with sound](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/zest-preview.mp4) · [Watch NOVA with sound](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/nova-preview.mp4)
 
-Describe a video in DeepSeek Harness. It renders in the cloud while you keep working. Play a short preview in chat, then open the original conversation to download the full video or request edits.
+Turn a brief into a video in DeepSeek Harness. Preview the result in chat, then open the original conversation for edits or a full-resolution download.
 
-[![NOVA brand reveal in the preview card](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/nova-en.png)](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/nova-preview.mp4)
+[![ZEST sparkling soda. A turquoise can spins through a burst of sliced oranges.](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/zest-loop.webp)](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/zest-preview.mp4)
 
-> Make a 6-second horizontal brand reveal for NOVA. On a deep navy background, glowing teal particles form a three-dimensional ring. Reveal NOVA inside the ring. Use a 16:9 frame and ambient music.
+**ZEST · 8s · Product ad** — Generated with the cloud plugin.
+
+> Create an 8-second spot for ZEST sparkling soda. Start close on a chilled turquoise can, then pull back as orange slices and green leaves burst outward. Hold the tilted can against bright orange with the label facing us. Add a crisp fizz and an upbeat electronic beat.
 
 ## Get started
 
@@ -15,11 +17,19 @@ Use DeepSeek Harness 0.3 with the browser and DSH host on the same computer. You
 1. Search for `dsh-ai-video-generator` in your profile's plugin market, or install the npm package in the web profile with the command below. For a local build, see [Build from source](#build-from-source).
 2. Open **Plugins → AI Video Generator → Sign in**. Complete authorization in your browser and return to DSH.
 3. Send a brief. The card checks progress every 20 seconds while the chat is open. You can close the chat during rendering.
-4. Choose **Play preview** or **View full video**. For a revision, ask in the linked conversation, for example “Keep the animation and music, but hold NOVA for one more second.”
+4. Choose **Play preview** or **View full video**. For a revision, ask in the linked conversation, for example “Keep the music and give the can one extra second on screen.”
 
 ```sh
 dsh plugin --profile web add dsh-ai-video-generator
 ```
+
+## From brief to preview
+
+**NOVA · 6s · Brand reveal** — A cloud-generated clip in the chat preview card. Select the image to watch with sound.
+
+[![NOVA video preview in DeepSeek Harness](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/nova-en.png)](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/nova-preview.mp4)
+
+> Make a 6-second brand reveal for NOVA. On a deep navy background, glowing teal particles form a three-dimensional ring. Reveal NOVA inside the ring. Use a 16:9 frame and ambient music.
 
 ## Two more prompts
 

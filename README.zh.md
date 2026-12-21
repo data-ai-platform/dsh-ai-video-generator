@@ -1,12 +1,14 @@
 # AI 视频生成器
 
-[English](README.md) · [观看 6 秒 NOVA 有声预览](assets/nova-preview.mp4)
+[English](README.md) · [观看 ZEST 有声版](assets/zest-preview.mp4) · [观看 NOVA 有声版](assets/nova-preview.mp4)
 
-在 DeepSeek Harness 中说出视频需求，插件会在云端制作视频。你可以离开聊天继续工作，回来后在卡片中播放预览，打开原会话下载成片或继续修改。
+在 DeepSeek Harness 里描述想法，直接在对话中预览短片。打开原会话，可以继续修改或下载完整视频。
 
-[![NOVA 品牌短片预览卡片](assets/nova-zh.png)](assets/nova-preview.mp4)
+[![ZEST 气泡饮料广告，青绿色罐身在橙子切片间旋转](assets/zest-loop.webp)](assets/zest-preview.mp4)
 
-> 制作一支 6 秒的 NOVA 品牌宣传视频。深蓝色背景，青绿色发光粒子汇聚成立体圆环，最后在环中浮现 NOVA。16:9 横屏，配环境音乐。
+**ZEST · 8 秒产品广告**　由云端插件生成。
+
+> 为 ZEST 气泡饮料做一支 8 秒广告。镜头从冰凉的青绿色罐身特写拉远，橙子切片和绿叶向外迸发。罐身微倾，商标朝向镜头，在明亮的橙色背景前停留。配清脆的气泡声和轻快的电子节拍。
 
 ## 开始使用
 
@@ -15,11 +17,19 @@
 1. 上架后，在当前配置的插件市场搜索 `dsh-ai-video-generator`。使用 web 配置也可以运行下方命令。当前可按[源码构建说明](README.md#build-from-source)安装本地包。
 2. 打开「插件 → AI 视频生成器 → 登录账号」，在浏览器完成授权。
 3. 发送需求。打开聊天时，卡片每 20 秒检查一次进度。关闭聊天后，云端会继续制作。
-4. 播放预览，点击「查看完整视频」下载成片或修改。例如在原会话中说「保留动画和音乐，让 NOVA 在结尾多停留一秒」。
+4. 播放预览，点击「查看完整视频」下载成片或修改。例如在原会话中说「保留音乐，让罐身在结尾多停留一秒」。
 
 ```sh
 dsh plugin --profile web add dsh-ai-video-generator
 ```
+
+## 从一句话到成片预览
+
+**NOVA · 6 秒品牌片**　插件云端生成的短片。点击预览卡片观看有声版。
+
+[![NOVA 品牌短片预览卡片](assets/nova-zh.png)](assets/nova-preview.mp4)
+
+> 制作一支 6 秒的 NOVA 品牌宣传视频。深蓝色背景，青绿色发光粒子汇聚成立体圆环，最后在环中浮现 NOVA。16:9 横屏，配环境音乐。
 
 ## 再试两个例子
 
