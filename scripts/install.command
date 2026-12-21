@@ -10,7 +10,7 @@ if [[ ! -f "$dest/package.json" || ! -f "$runtime/pnpm/bin/pnpm.cjs" ]]; then
  echo "请先启动 DeepSeek Harness 并初始化 $profile 环境。"; exit 1
 fi
 export PATH="$runtime/node/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
-archive="dsh-ai-video-generator-0.1.4.tgz"
+archive="dsh-ai-video-generator-0.1.5.tgz"
 test -f "$archive"
 backup="$(mktemp -d "$dest/domery-video-backup-XXXXXX")"
 cp "$dest/package.json" "$backup"
@@ -40,4 +40,4 @@ for legacy in dsh-ai-mola-video dsh-ai-domery-video; do
   node "$runtime/pnpm/bin/pnpm.cjs" --dir "$dest" remove -w --config.offline=true --config.ignore-scripts=true "$legacy"
  fi
 done
-echo "AI Video Generator by Domery 已安装。请重启 DeepSeek Harness，在插件设置中检查 Domery 登录状态。"
+echo "AI Video Generator 已安装。请重启 DeepSeek Harness，在插件设置中检查 登录状态。"

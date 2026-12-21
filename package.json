@@ -1,7 +1,7 @@
 {
   "name": "dsh-ai-video-generator",
-  "version": "0.1.4",
-  "description": "AI Video Generator by Domery for DeepSeek Harness. Create brand videos, product demos and animated explainers from text.",
+  "version": "0.1.5",
+  "description": "AI Video Generator for DeepSeek Harness. Create brand videos, product demos and animated explainers from text.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -40,10 +40,10 @@
     "contributes": {
       "tools": [
         "make_video",
-        "domery_video_status"
+        "ai_video_status"
       ],
       "skills": [
-        "domery-cloud-video"
+        "ai-cloud-video"
       ]
     }
   },
@@ -71,7 +71,6 @@
   },
   "keywords": [
     "dsh",
-    "domery",
     "ai-video-generator",
     "text-to-video",
     "video-maker",

@@ -98,7 +98,8 @@ test("OAuth2: 授权链接、回调换 token、落盘与等待结果", async () 
       response,
     );
     assert.equal(response.status, 200);
-    assert.match(response.body, /Domery 授权成功/);
+    assert.match(response.body, /授权成功/);
+    assert.doesNotMatch(response.body, /Domery/);
     // 临时授权端口会关闭，不能将它作为返回地址。
     assert.match(response.body, /href="dsh:\/\/open"/);
     assert.match(response.body, /返回 DSH 客户端/);

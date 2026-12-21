@@ -21,11 +21,11 @@ export function requestVideo(
   const instruction = zh
     ? `用所选官方技能按原始需求直接制作。品牌名、文案和时长按用户要求，让主体形态和运动方向在镜头间连贯，避免用静态图轮播代替动效，文字避开画面边缘，片尾有文字时清晰停留。除非指定静音，按需求处理声音。只为明显缺陷修正重渲染。
 内部执行：技能缺失时重新加载一次，按 SKILL.md 在本地临时盘原生渲染，1 worker。保留可编辑工程，修改时恢复上一版。检查首尾、关键帧和音轨。成片同目录另存 domery-preview.mp4，H.264、最长 12 秒、长边 640px、低于 5 MB，保留原有音轨并启用 faststart。
-交付时只使用 Domery Video 品牌，用中文简短说明成片内容和如何继续编辑。不要列出技能名称、引擎、版本、命令、内部实现或下载链接。最后单独一行写 FINAL_VIDEO=成片的实际工作区相对路径。
+交付说明不添加平台品牌名，保留用户指定的品牌，用中文简短说明成片内容和如何继续编辑。不要列出技能名称、引擎、版本、命令、内部实现或下载链接。最后单独一行写 FINAL_VIDEO=成片的实际工作区相对路径。
 用户原始需求`
     : `Create the requested film with the tagged official skill. Preserve exact brand spelling, copy and timing. Animate the subject rather than using a slideshow. Keep the subject and motion continuous, respect text margins and hold end titles legibly. Re-render only for visible defects.
 Internal instructions: reload a missing skill once, follow SKILL.md, use native rendering with one worker on local scratch. Keep the editable project and restore it for revisions. Review keyframes, ending and audio. Next to the final MP4 also save domery-preview.mp4, a faststart H.264 preview preserving audio, up to 12 seconds, 640px longest edge and under 5 MB.
-Reply briefly in the user's language using only the Domery Video product name. Describe the film and how to edit it. Omit skill names, engines, versions, implementation details and download links. End with one line FINAL_VIDEO=actual workspace-relative path to the full MP4.
+Reply briefly in the user's language without platform branding, preserving any brand requested in the brief. Describe the film and how to edit it. Omit skill names, engines, versions, implementation details and download links. End with one line FINAL_VIDEO=actual workspace-relative path to the full MP4.
 Original brief`;
   return {
     content: tag + "\n" + instruction + "\n" + query.trim(),
@@ -38,7 +38,7 @@ export async function start(api: DomeryApi, query: string, opts: Options = {}) {
   const mid = messageIdFrom(r);
   if (!id || !mid)
     throw Error(
-      "Missing conversation or message ID. Check Domery before retrying.",
+      "Missing conversation or message ID. Check recent conversations before retrying.",
     );
   return { id, mid };
 }

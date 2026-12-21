@@ -253,3 +253,29 @@ test("account route never returns a stored token and rejects non-JSON requests",
   assert.deepEqual(await res.json(), { signedIn: false, status: "none" });
   assert.equal((await handle(new Request("http://localhost"))).status, 415);
 });
+
+test("cloud instructions preserve the user's brand without adding a provider name", () => {
+  for (const brief of ["Make an ad for NOVA", "给 NOVA 做一支宣传片"]) {
+    const { content } = requestVideo(brief);
+    assert.ok(content.endsWith(brief));
+    assert.doesNotMatch(
+      content.replaceAll("domery-preview.mp4", ""),
+      /domm?ery/i,
+    );
+  }
+});
+test("plugin surfaces use independent names outside the account disclosure", async () => {
+  const { readFile } = await import("node:fs/promises");
+  for (const language of ["zh", "en"]) {
+    const { meta, messages } = JSON.parse(
+      await readFile(
+        new URL("../locale/" + language + ".json", import.meta.url),
+        "utf8",
+      ),
+    );
+    const { accountHint, ...display } = messages;
+    assert.equal(meta.title, display.pluginTitle);
+    assert.match(accountHint, /Domery/);
+    assert.doesNotMatch(JSON.stringify([meta, display]), /domm?ery|mola/i);
+  }
+});

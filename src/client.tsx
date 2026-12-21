@@ -1,4 +1,4 @@
-import wordmark from "./domery.png";
+import icon from "./video-icon.png";
 import { useState, useEffect, useRef } from "react";
 import zh from "../locale/zh.json";
 import en from "../locale/en.json";
@@ -47,21 +47,20 @@ const button = {
   gap: 10,
 };
 const subtle = { fontSize: 12, opacity: 0.72 };
-function Brand() {
-  const mask = 'url("' + wordmark + '") center / contain no-repeat';
+function VideoHeader({ t }) {
   return (
     <span
-      role="img"
-      aria-label="Domery"
       style={{
-        display: "inline-block",
-        width: 106,
-        height: 32,
-        backgroundColor: "currentColor",
-        mask,
-        WebkitMask: mask,
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 9,
+        fontWeight: 650,
+        fontSize: 14,
       }}
-    />
+    >
+      <img src={icon} width={32} height={32} alt="" />
+      {t("pluginTitle")}
+    </span>
   );
 }
 function Account({ t, force = false, onDone }) {
@@ -110,11 +109,13 @@ function Account({ t, force = false, onDone }) {
   return (
     <section style={shell}>
       <div style={row}>
-        <Brand />
+        <VideoHeader t={t} />
         <span>{t(state)}</span>
       </div>
       <div style={row}>
-        <div style={{ maxWidth: 300, ...subtle }}>{t("accountHint")}</div>
+        <div style={{ maxWidth: 300, ...subtle }}>
+          {t(state === "connected" ? "connectedHint" : "accountHint")}
+        </div>
         {state === "authorizing" && url ? (
           <a href={url} style={button} target="_blank" rel="noreferrer">
             {t("authorize")} ↗
@@ -373,7 +374,7 @@ function Card({ meta, t }) {
   const ready = state === "located",
     busy = ["pending", "checking", "reconnecting"].includes(state);
   const title = (meta.title || "")
-    .replace(/Domery\s*(?:云端)?\s*Mola\b/gi, "Domery Video")
+    .replace(/^(?:使用|用)?\s*Domm?ery\s*(?:云端\s*)?(?:Mola|Video)?\s*/i, "")
     .replace(/\s+/g, " ")
     .trim();
   const specs = info
@@ -385,7 +386,7 @@ function Card({ meta, t }) {
   return (
     <section style={shell}>
       <div style={row}>
-        <Brand />
+        <VideoHeader t={t} />
         <span
           role="status"
           style={{
@@ -495,7 +496,11 @@ function Tail({ turn, useChat, t }) {
     for (const key of snapshot.locations.getTurn(turn.turn)) {
       const node = snapshot.nodes.get(key);
       const m = node?.kind === "tool-call" ? node.data?.root?.meta : null;
-      if (m?.kind === "domery-cloud-video" || m?.kind === "mola-cloud-video")
+      if (
+        m?.kind === "ai-cloud-video" ||
+        m?.kind === "domery-cloud-video" ||
+        m?.kind === "mola-cloud-video"
+      )
         items.set(m.mid || key, m);
     }
     return JSON.stringify([...items.values()]);
@@ -522,10 +527,10 @@ export function apply(ctx) {
     <Account t={props.t} />
   ));
   register("conversation.chat.turnTail", { id: name + "/video" }, Tail);
-  for (const key of ["make_video", "domery_video_status"]) {
+  for (const key of ["make_video", "ai_video_status", "domery_video_status"]) {
     register("tool.call.toolview", { key }, ({ block, t }) => (
       <div style={{ ...row, padding: "8px 0" }}>
-        <Brand />
+        <VideoHeader t={t} />
         <span style={subtle}>
           {t(
             block.meta?.state === "pending"
