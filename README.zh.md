@@ -1,14 +1,14 @@
 # AI 视频生成器
 
-[English](README.md) · [观看 ZEST 有声版](assets/zest-preview.mp4) · [观看 NOVA 有声版](assets/nova-preview.mp4)
+[English](README.md) · [观看 3D 有声版](assets/zest-3d.mp4) · [观看插件云端生成版](assets/zest-preview.mp4)
 
 在 DeepSeek Harness 里描述想法，直接在对话中预览短片。打开原会话，可以继续修改或下载完整视频。
 
-[![ZEST 气泡饮料广告，青绿色罐身在橙子切片间旋转](assets/zest-loop.webp)](assets/zest-preview.mp4)
+[![青绿色 ZEST 罐身在橙片、绿叶和气泡间旋转](assets/zest-3d.webp)](assets/zest-3d.mp4)
 
-**ZEST · 8 秒产品广告**　由云端插件生成。
+**ZEST · 8 秒产品广告**　本地渲染的 3D 动效演示，配原创电子音乐。
 
-> 为 ZEST 气泡饮料做一支 8 秒广告。镜头从冰凉的青绿色罐身特写拉远，橙子切片和绿叶向外迸发。罐身微倾，商标朝向镜头，在明亮的橙色背景前停留。配清脆的气泡声和轻快的电子节拍。
+> 为 ZEST 气泡饮料做一支 8 秒广告。从冰凉的青绿色罐身特写拉远，让橙片和绿叶从镜头前飞过。罐身跟着节拍旋转，商标朝向镜头停留，最后浮现品牌名。
 
 ## 开始使用
 
@@ -23,13 +23,11 @@
 dsh plugin --profile web add dsh-ai-video-generator
 ```
 
-## 从一句话到成片预览
+## 对话中的视频预览
 
-**NOVA · 6 秒品牌片**　插件云端生成的短片。点击预览卡片观看有声版。
+[![AI 视频生成器中的 ZEST 3D 短片预览卡片](assets/zest-3d-zh.png)](assets/zest-3d.mp4)
 
-[![NOVA 品牌短片预览卡片](assets/nova-zh.png)](assets/nova-preview.mp4)
-
-> 制作一支 6 秒的 NOVA 品牌宣传视频。深蓝色背景，青绿色发光粒子汇聚成立体圆环，最后在环中浮现 NOVA。16:9 横屏，配环境音乐。
+卡片展示的是本地 3D 演示片。也可以[对比插件在云端生成的版本](assets/zest-preview.mp4)。
 
 ## 再试两个例子
 
