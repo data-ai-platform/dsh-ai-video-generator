@@ -10,7 +10,7 @@ if [[ ! -f "$dest/package.json" || ! -f "$runtime/pnpm/bin/pnpm.cjs" ]]; then
  echo "请先启动 DeepSeek Harness 并初始化 $profile 环境。"; exit 1
 fi
 export PATH="$runtime/node/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
-archive="dsh-ai-video-generator-0.1.5.tgz"
+archive="dsh-ai-video-generator-0.1.6.tgz"
 test -f "$archive"
 backup="$(mktemp -d "$dest/domery-video-backup-XXXXXX")"
 cp "$dest/package.json" "$backup"

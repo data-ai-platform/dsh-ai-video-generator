@@ -1,10 +1,10 @@
 # AI 视频生成器
 
-[English](README.md) · [观看 3D 有声版](assets/zest-3d.mp4) · [观看插件云端生成版](assets/zest-preview.mp4)
+[English](https://github.com/data-ai-platform/dsh-ai-video-generator/blob/main/README.md) · [观看 3D 有声版](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/zest-3d.mp4) · [观看插件云端生成版](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/zest-preview.mp4)
 
 在 DeepSeek Harness 里描述想法，直接在对话中预览短片。打开原会话，可以继续修改或下载完整视频。
 
-[![青绿色 ZEST 罐身在橙片、绿叶和气泡间旋转](assets/zest-3d.webp)](assets/zest-3d.mp4)
+[![青绿色 ZEST 罐身在橙片、绿叶和气泡间旋转](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/zest-3d.webp)](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/zest-3d.mp4)
 
 **ZEST · 8 秒产品广告**　本地渲染的 3D 动效演示，配原创电子音乐。
 
@@ -14,7 +14,7 @@
 
 使用 DeepSeek Harness 0.3，浏览器和 DSH 需在同一台电脑上运行。**需要登录 Domery，生成时会将需求发送到云端，可能消耗账号额度。**
 
-1. 上架后，在当前配置的插件市场搜索 `dsh-ai-video-generator`。使用 web 配置也可以运行下方命令。当前可按[源码构建说明](README.md#build-from-source)安装本地包。
+1. 上架后，在当前配置的插件市场搜索 `dsh-ai-video-generator`。使用 web 配置也可以运行下方命令。当前可按[源码构建说明](https://github.com/data-ai-platform/dsh-ai-video-generator/blob/main/README.md#build-from-source)安装本地包。
 2. 打开「插件 → AI 视频生成器 → 登录账号」，在浏览器完成授权。
 3. 发送需求。打开聊天时，卡片每 20 秒检查一次进度。关闭聊天后，云端会继续制作。
 4. 播放预览，点击「查看完整视频」下载成片或修改。例如在原会话中说「保留音乐，让罐身在结尾多停留一秒」。
@@ -25,9 +25,9 @@ dsh plugin --profile web add dsh-ai-video-generator
 
 ## 对话中的视频预览
 
-[![AI 视频生成器中的 ZEST 3D 短片预览卡片](assets/zest-3d-zh.png)](assets/zest-3d.mp4)
+[![AI 视频生成器中的 ZEST 3D 短片预览卡片](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/zest-3d-zh.png)](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/zest-3d.mp4)
 
-卡片展示的是本地 3D 演示片。也可以[对比插件在云端生成的版本](assets/zest-preview.mp4)。
+卡片展示的是本地 3D 演示片。也可以[对比插件在云端生成的版本](https://raw.githubusercontent.com/data-ai-platform/dsh-ai-video-generator/main/assets/zest-preview.mp4)。
 
 ## 再试两个例子
 

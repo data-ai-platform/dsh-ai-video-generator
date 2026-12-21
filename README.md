@@ -55,7 +55,7 @@ Use Node.js 22.18+ and npm. Run from the repository root with a local DSH CLI. T
 npm ci
 npm test
 npm run check:package
-dsh plugin --profile web add "file:$PWD/dist/dsh-ai-video-generator-0.1.5.tgz"
+dsh plugin --profile web add "file:$PWD/dist/dsh-ai-video-generator-0.1.6.tgz"
 ```
 
 For the Mac desktop installer, run `npm run pack:mac`. Quit DSH, unzip the Mac archive and run `bash install.command` in the extracted folder. The installer backs up the desktop profile configuration. Restart DSH to load the plugin.
