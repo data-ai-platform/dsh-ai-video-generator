@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.1.12",
+    "level": "feature",
+    "text": {
+      "en": "Updated the plugin icon. Sign-in and conversation links now use axirow.ai. · Video recovered",
+      "zh": "插件图标已更新，登录和会话链接已迁移到 axirow.ai。 · 已恢复成片",
+      "zh-Hant": "外掛圖示已更新，登入和對話連結已移至 axirow.ai。 · 已復原影片",
+      "ja": "アイコンを更新し、ログインと会話のリンクを axirow.ai に移行しました。 · 動画を復元しました",
+      "ko": "아이콘이 변경되고 로그인 및 대화 링크가 axirow.ai로 이전되었습니다. · 영상 복구 완료",
+      "es": "Nuevo icono. El acceso y los enlaces de conversación usan axirow.ai. · Vídeo recuperado",
+      "fr": "Nouvelle icône. La connexion et les liens de conversation utilisent axirow.ai. · Vidéo récupérée",
+      "de": "Neues Symbol. Anmeldung und Chatlinks nutzen jetzt axirow.ai. · Video wiederhergestellt",
+      "pt": "Novo ícone. O login e os links de conversa usam axirow.ai. · Vídeo recuperado",
+      "ru": "Обновлён значок. Вход и ссылки на чаты перенесены на axirow.ai. · Видео восстановлено",
+      "id": "Ikon baru. Login dan tautan percakapan kini menggunakan axirow.ai. · Video dipulihkan",
+      "vi": "Biểu tượng mới. Đăng nhập và liên kết hội thoại chuyển sang axirow.ai. · Đã khôi phục video"
+    }
+  },
+  {
     "version": "0.1.11",
     "level": "feature",
     "text": {

@@ -65,7 +65,7 @@ test("all 12 video translations include the account disclosure and controls", ()
   for (const k of Object.keys(locales)) {
     const m = translations[k];
     assert.equal(m.language, k);
-    assert.match(m.accountHint, /Domery/);
+    assert.match(m.accountHint, /Axirow/);
     assert.deepEqual(
       Object.keys(m).sort(),
       Object.keys(translations.en).sort(),

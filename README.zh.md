@@ -12,7 +12,7 @@
 
 ## 开始使用
 
-使用 DeepSeek Harness 0.3，浏览器和 DSH 需在同一台电脑上运行。**需要登录 Domery，生成时会将需求发送到云端，可能消耗账号额度。**
+使用 DeepSeek Harness 0.3，浏览器和 DSH 需在同一台电脑上运行。**需要登录 Axirow，生成时会将需求发送到云端，可能消耗账号额度。**
 
 1. 上架后，在当前配置的插件市场搜索 `dsh-ai-video-generator`。使用 web 配置也可以运行下方命令。当前可按[源码构建说明](https://github.com/data-ai-platform/dsh-ai-video-generator/blob/main/README.md#build-from-source)安装本地包。
 2. 打开「插件 → AI 视频生成器 → 登录账号」，在浏览器完成授权。
@@ -43,7 +43,7 @@ dsh plugin --profile web add dsh-ai-video-generator
 
 ## 数据与权限
 
-插件会将需求和创作指令发送给 Domery，查询对应会话和工作区文件列表来定位成片。视频和工程保存在 Domery 账号内。DSH 会收到任务标识和会话链接，预览片可在本地保存。
+插件会将需求和创作指令发送给 Axirow，查询对应会话和工作区文件列表来定位成片。视频和工程保存在 Axirow 账号内。DSH 会收到任务标识和会话链接，预览片可在本地保存。
 
 为兼容旧版本，授权令牌保存在本机 `~/.dsh/dsh-ai-mola-video/production/token`。同一系统用户下的 DSH 配置共享授权，请在可信的单用户设备上使用。请勿向聊天或问题反馈中粘贴令牌。
 

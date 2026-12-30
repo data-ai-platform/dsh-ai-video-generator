@@ -20,7 +20,7 @@ async function fetchAsset(
     u.port ||
     u.username ||
     u.password ||
-    !/^(dola-singapore-1258344701\.cos(-internal)?\.ap-singapore\.(tencentcos\.cn|myqcloud\.com)|domery\.ai)$/.test(
+    !/^(dola-singapore-1258344701\.cos(-internal)?\.ap-singapore\.(tencentcos\.cn|myqcloud\.com)|axirow\.ai)$/.test(
       u.hostname,
     )
   )
@@ -128,12 +128,37 @@ export async function transcode(input: Buffer) {
   }
 }
 
+// A failed run can leave a partial export with a valid ftyp header.
+export function completeExport(bytes: Buffer) {
+  let movie = false,
+    media = false;
+  for (let pos = 0; pos < bytes.length; ) {
+    if (bytes.length - pos < 8) return false;
+    const size = bytes.readUInt32BE(pos);
+    const type = bytes.toString("ascii", pos + 4, pos + 8);
+    if (size < 8 || size > bytes.length - pos) return false;
+    if (type === "moov" && size > 8) movie = true;
+    if (type === "mdat" && size > 8) media = true;
+    pos += size;
+  }
+  return movie && media;
+}
+
+export async function checkExport(url: string) {
+  const bytes = await fetchMp4(url, 64 * 1024 ** 2);
+  if (!completeExport(bytes)) throw Error("Incomplete export");
+}
+
 export async function preview(
   api: DomeryApi,
   run: { id: string; mid: string },
 ) {
   // Resolve again under the current account. The client never supplies a URL or a file path.
-  const result = await inspectRun(api, run, base);
+  let source: Buffer | undefined;
+  const result = await inspectRun(api, run, base, readSpecs, async (url) => {
+    source = await fetchMp4(url, 64 * 1024 ** 2);
+    if (!completeExport(source)) throw Error("Incomplete export");
+  });
   if (result.state !== "located" || !result.path)
     throw Error("No confirmed video");
   const files = normalizeWorkspaceFiles(await api.workspaceFiles(run.id));
@@ -141,7 +166,14 @@ export async function preview(
   const clip =
     files.find((f) => f.path === dir + "domery-preview.mp4") ??
     files.find((f) => f.path === dir + "mola-preview.mp4");
-  if (clip?.fileUrl) return fetchMp4(clip.fileUrl, 5 * 1024 ** 2);
+  if (clip?.fileUrl) {
+    try {
+      return await fetchMp4(clip.fileUrl, 5 * 1024 ** 2);
+    } catch (error) {
+      if (!source) throw error;
+    }
+  }
+  if (source) return transcode(source);
   const full = files.find((f) => f.path === result.path);
   if (!full?.fileUrl) throw Error("Missing source");
   return transcode(await fetchMp4(full.fileUrl, 64 * 1024 ** 2));

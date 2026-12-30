@@ -147,7 +147,14 @@ export function apply(ctx) {
         return await jobs.during(async () => {
           const data = await status(id, mid, exec.signal);
           jobs.observe(id, mid, data.state);
-          return result(data.state, id, mid);
+          const reply = result(data.state, id, mid);
+          if ("recovered" in data && data.recovered)
+            reply.text +=
+              " A finished export was recovered after a cloud error. Use the card. Do not resubmit.";
+          else if (["failed", "unresolved", "error"].includes(data.state))
+            reply.text +=
+              " Check the original conversation first. Do not automatically resubmit.";
+          return reply;
         });
       } catch (e) {
         return result(failure(e));

@@ -12,7 +12,7 @@
     "login": "Sign in required",
     "authorize": "Sign in",
     "reconnect": "Reconnect",
-    "accountHint": "When you generate a video, your brief goes to Domery and may use account credits.",
+    "accountHint": "When you generate a video, your brief goes to Axirow and may use account credits.",
     "pending": "In production",
     "located": "Video ready",
     "error": "Connection failed",
@@ -52,6 +52,12 @@
     "shortPreview": "Preview only",
     "edit": "Edit & download",
     "pluginTitle": "AI Video Generator",
-    "connectedHint": "Videos and projects are saved in the cloud. Generation may use credits."
+    "connectedHint": "Videos and projects are saved in the cloud. Generation may use credits.",
+    "recovered": "Video recovered",
+    "recoveredHint": "Cloud processing ended with an error. Your video is saved. Play it here without resubmitting.",
+    "failedHint": "No confirmed export. Check the original chat before resubmitting.",
+    "waiting": "Waiting for project files",
+    "longWait": "Cloud processing continues. No project files yet. No need to resubmit.",
+    "checked": "Last checked"
   }
 }

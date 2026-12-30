@@ -47,6 +47,7 @@ export async function inspectRun(
   run: { id: string; mid: string },
   base: string,
   specs?: (url: string) => Promise<unknown>,
+  validate?: (url: string) => Promise<void>,
 ) {
   const { id, mid } = run;
   const link = platformUrl(base + "/ai-chat?conversation=", id);
@@ -57,14 +58,57 @@ export async function inspectRun(
       (m: any) => (m.message_id ?? m.messageId ?? m.id) === mid,
     );
   };
-  // Empty summaries mask terminal failures as -1. Read only the matched status.
-  let status = Number(message(result)?.status);
-  if (status === -1) {
-    const raw = message(await api.listMessages(id, false));
-    status = Number(raw?.status);
+  const data = result.data as any;
+  const messages = Array.isArray(data) ? data : data?.messages;
+  const target = message(result);
+  if (!target) return { state: "unresolved", link };
+  // Only an isolated, single-turn workspace can establish ownership without a final answer.
+  const single =
+    messages.length === 2 &&
+    messages[1] === target &&
+    (messages[0]?.message_type ?? messages[0]?.role) === "user" &&
+    ["system", "assistant"].includes(target.message_type ?? target.role);
+  const raw =
+    Number(target.status) === -1
+      ? message(await api.listMessages(id, false))
+      : target;
+  const status = Number(raw?.status);
+  if (!raw || (status === 0 && raw !== target))
+    return { state: "unresolved", link };
+  if (status === 5) {
+    if (single && specs && validate) {
+      const files = normalizeWorkspaceFiles(await api.workspaceFiles(id));
+      const cuts = files.filter(
+        (f) => f.path.split("/").at(-1) === "video.mp4",
+      );
+      const cut = cuts[0];
+      if (
+        cuts.length === 1 &&
+        cut.fileUrl &&
+        !cut.path.split("/").includes("..")
+      ) {
+        const dir = cut.path.slice(0, -"video.mp4".length);
+        const manifests = files.filter((f) => f.path === dir + "manifest.json");
+        if (manifests.length === 1 && manifests[0].fileUrl) {
+          const info = await specs(manifests[0].fileUrl);
+          if (info) {
+            await validate(cut.fileUrl);
+            return {
+              state: "located",
+              recovered: true,
+              link,
+              path: cut.path,
+              info,
+              project: files.some((f) => f.path === dir + "project.zip"),
+            };
+          }
+        }
+      }
+      if (files.some((f) => /\.mp4$/i.test(f.name)))
+        return { state: "unresolved", link };
+    }
     if (
-      status === 5 &&
-      Array.isArray(raw?.content) &&
+      Array.isArray(raw.content) &&
       raw.content.some(
         (x: any) =>
           x?.type === "error" &&
@@ -72,16 +116,14 @@ export async function inspectRun(
       )
     )
       return { state: "failed", link, reason: "modelUnavailable" };
-    if (status === 0) return { state: "unresolved", link };
+    return { state: "failed", link };
   }
-  if (status === 5) return { state: "failed", link };
   if (status === 2) return { state: "stopped", link };
   if (status === 3) return { state: "needs-input", link };
   const answer = lastCompletedMessage(result, mid);
   if (!answer) {
+    if (status !== 1) return { state: "unresolved", link };
     // Workspace files belong to the conversation. Avoid reporting old work as new progress.
-    const data = result.data as any;
-    const messages = Array.isArray(data) ? data : data?.messages;
     let stage = "submitted";
     if (
       messages?.length === 2 &&
@@ -142,6 +184,7 @@ export function stageFor(paths: string[]) {
   const names = paths.map((p) => p.split("/").at(-1));
   if (
     names.includes("domery-preview.mp4") ||
+    names.includes("mola-preview.mp4") ||
     (names.includes("project.zip") && names.includes("video.mp4"))
   )
     return "packaging";

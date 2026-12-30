@@ -1,6 +1,6 @@
 # AI Video Generator
 
-Sign in on the same computer as DeepSeek Harness. Your brief goes to Domery and generation may use account credits.
+Sign in on the same computer as DeepSeek Harness. Your brief goes to Axirow and generation may use account credits.
 
 > Create an 8-second ad for ZEST sparkling soda. Spin a chilled turquoise can through orange slices and green leaves. Hold the label facing the camera. Add an upbeat electronic beat.
 

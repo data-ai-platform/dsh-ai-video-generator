@@ -30,8 +30,8 @@ const timeout = setTimeout(stop, 600000);
 const oauth = createDomeryOAuth(
   {
     oauthRedirectUri: "",
-    oauthAuthorizeUrl: "https://domery.ai/connect/authorize",
-    oauthTokenUrl: "https://domery.ai/external/abi_shakespeare/oauth/token",
+    oauthAuthorizeUrl: "https://axirow.ai/connect/authorize",
+    oauthTokenUrl: "https://axirow.ai/external/abi_shakespeare/oauth/token",
     oauthClientId: "deepseek-harness",
     oauthScope: "skills",
     requestTimeoutMs: 30000,
@@ -42,6 +42,6 @@ const oauth = createDomeryOAuth(
 server.listen(0, host, () => {
   const { authorizeUrl } = oauth.startLogin("zh");
   execFile("open", [authorizeUrl], (err) =>
-    console.log(err ? "Browser open failed" : "Opened Domery OAuth"),
+    console.log(err ? "Browser open failed" : "Opened Axirow OAuth"),
   );
 });

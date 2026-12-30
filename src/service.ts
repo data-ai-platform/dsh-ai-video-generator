@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { DomeryApiError, makeDomeryApi } from "./api.ts";
 import { base, settings } from "./config.ts";
 import { start, inspectRun } from "./video.ts";
-import { preview, readSpecs } from "./preview.ts";
+import { preview, readSpecs, checkExport } from "./preview.ts";
 import type { account } from "./account.ts";
 
 export const valid = (value: unknown) =>
@@ -33,7 +33,13 @@ export async function launch(brief: string, signal?: AbortSignal) {
 }
 export async function status(id: string, mid: string, signal?: AbortSignal) {
   if (!valid(id) || !valid(mid)) throw Error("Invalid IDs");
-  return inspectRun(await client(signal), { id, mid }, base, readSpecs);
+  return inspectRun(
+    await client(signal),
+    { id, mid },
+    base,
+    readSpecs,
+    checkExport,
+  );
 }
 function json(value: unknown, code = 200) {
   return Response.json(value, {

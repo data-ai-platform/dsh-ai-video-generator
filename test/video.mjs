@@ -101,7 +101,7 @@ test("no third party requests or binary oversize", async () => {
   };
   await assert.rejects(fetchMp4("https://evil.example/file", 200, fake));
   assert.equal(count, 0);
-  await assert.rejects(fetchMp4("https://domery.ai/file", 9, fake));
+  await assert.rejects(fetchMp4("https://axirow.ai/file", 9, fake));
 });
 test("invalid ids fail before fetching any video", async () => {
   const f = handlers({});
@@ -114,7 +114,7 @@ test("invalid ids fail before fetching any video", async () => {
 });
 test("new protocol verified at network boundary", async () => {
   const client = makeDomeryApi(
-    { apiUrl: "https://domery.ai", token: "mock", timeoutMs: 500 },
+    { apiUrl: "https://axirow.ai", token: "mock", timeoutMs: 500 },
     async (url, init) => {
       assert.equal(init.redirect, "error");
       const p = JSON.parse(init.body);
@@ -225,16 +225,16 @@ test("preview disallows redirects, unexpected ports, credentials and invalid MP4
     return new Response("not a video");
   };
   for (const url of [
-    "http://domery.ai/a",
-    "https://domery.ai:8443/a",
-    "https://name@domery.ai/a",
-    "https://domery.ai.example/a",
+    "http://axirow.ai/a",
+    "https://axirow.ai:8443/a",
+    "https://name@axirow.ai/a",
+    "https://axirow.ai.example/a",
   ]) {
     await assert.rejects(fetchMp4(url, 100, fake), /origin/);
   }
   assert.equal(calls, 0);
   await assert.rejects(
-    fetchMp4("https://domery.ai/a", 100, fake),
+    fetchMp4("https://axirow.ai/a", 100, fake),
     /Invalid MP4/,
   );
   assert.equal(calls, 1);
@@ -275,7 +275,86 @@ test("plugin surfaces use independent names outside the account disclosure", asy
     );
     const { accountHint, ...display } = messages;
     assert.equal(meta.title, display.pluginTitle);
-    assert.match(accountHint, /Domery/);
+    assert.match(accountHint, /Axirow/);
     assert.doesNotMatch(JSON.stringify([meta, display]), /domm?ery|mola/i);
   }
+});
+
+import { completeExport } from "../src/preview.ts";
+const isolated = (paths, turns = [], status = 5) => ({
+  ...api("", paths),
+  listMessages: async (_, summary = true) => ({
+    data: [
+      ...turns,
+      { message_type: "user" },
+      {
+        message_type: "system",
+        message_id: "2",
+        status: summary ? -1 : status,
+      },
+    ],
+  }),
+});
+const bundle = ["v1/video.mp4", "v1/manifest.json", "v1/domery-preview.mp4"];
+const specs = async () => ({ width: 1920, height: 1080, seconds: 8 });
+const validExport = async () => {};
+test("recover one verified export following a failed final response", async () => {
+  const a = isolated(bundle);
+  const r = await inspectRun(a, run, base, specs, validExport);
+  assert.equal(r.state, "located");
+  assert.equal(r.recovered, true);
+  assert.equal(r.path, bundle[0]);
+  assert.ok(!JSON.stringify(r).includes("secret"));
+  await assert.rejects(
+    inspectRun(a, run, base, specs, async () => {
+      throw Error("truncated");
+    }),
+    /truncated/,
+  );
+});
+test("never recover another turn, an incomplete project, a stop or ambiguous exports", async () => {
+  for (const a of [
+    isolated(bundle, [{ message_type: "user" }]),
+    isolated(bundle, [], 2),
+    isolated(bundle, [], 3),
+    isolated(bundle, [], 1),
+    isolated(bundle.slice(1)),
+    isolated([bundle[0], "v2/manifest.json"]),
+    isolated([...bundle, "v2/video.mp4"]),
+    isolated([]),
+  ]) {
+    assert.notEqual(
+      (await inspectRun(a, run, base, specs, validExport)).state,
+      "located",
+    );
+  }
+  assert.notEqual(
+    (
+      await inspectRun(
+        isolated(bundle),
+        run,
+        base,
+        async () => undefined,
+        validExport,
+      )
+    ).state,
+    "located",
+  );
+});
+test("incomplete MP4 exports cannot be recovered", () => {
+  const atom = (name) =>
+    Buffer.concat([
+      Buffer.from([0, 0, 0, 9]),
+      Buffer.from(name),
+      Buffer.from([1]),
+    ]);
+  const good = Buffer.concat(["ftyp", "moov", "mdat"].map(atom));
+  assert.ok(completeExport(good));
+  for (const broken of [
+    good.subarray(0, -1),
+    good.subarray(0, 9),
+    atom("mdat"),
+    Buffer.alloc(10),
+  ])
+    assert.ok(!completeExport(broken));
 });

@@ -12,7 +12,7 @@
     "login": "需要登录",
     "authorize": "登录账号",
     "reconnect": "重新授权",
-    "accountHint": "登录后，创作需求会发送至 Domery 云端，生成可能消耗账号额度。",
+    "accountHint": "登录后，创作需求会发送至 Axirow 云端，生成可能消耗账号额度。",
     "pending": "制作中",
     "located": "成片已就绪",
     "error": "连接失败",
@@ -52,6 +52,12 @@
     "shortPreview": "短片预览",
     "edit": "编辑与下载",
     "pluginTitle": "AI 视频生成器",
-    "connectedHint": "视频和工程保存在云端，生成可能消耗账号额度。"
+    "connectedHint": "视频和工程保存在云端，生成可能消耗账号额度。",
+    "recovered": "已恢复成片",
+    "recoveredHint": "云端收尾时出错，成片已保存，可直接播放，无需重新生成。",
+    "failedHint": "未能确认成片，请先查看原会话，避免重复提交。",
+    "waiting": "等待工程文件",
+    "longWait": "云端仍在处理，尚未发现工程文件。无需重复提交。",
+    "checked": "上次检查"
   }
 }

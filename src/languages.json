@@ -8,7 +8,7 @@
     "login": "需要登入",
     "authorize": "登入授權",
     "reconnect": "重新授權",
-    "accountHint": "影片需求會傳送至 Domery，可能消耗帳號額度。",
+    "accountHint": "影片需求會傳送至 Axirow，可能消耗帳號額度。",
     "pending": "製作中",
     "located": "影片已完成",
     "error": "連線失敗",
@@ -47,7 +47,13 @@
     "packagingHint": "正在等待最終確認",
     "shortPreview": "僅供預覽",
     "edit": "編輯與下載",
-    "connectedHint": "影片與專案保存在雲端，生成可能消耗額度。"
+    "connectedHint": "影片與專案保存在雲端，生成可能消耗額度。",
+    "recovered": "已復原影片",
+    "recoveredHint": "雲端收尾時出錯，影片已儲存，可直接播放，無需重新產生。",
+    "failedHint": "尚未確認成片，請先查看原對話，避免重複提交。",
+    "waiting": "等待專案檔案",
+    "longWait": "雲端仍在處理，尚未找到專案檔案。無需重複提交。",
+    "checked": "上次檢查"
   },
   "ja": {
     "language": "ja",
@@ -58,7 +64,7 @@
     "login": "ログインが必要です",
     "authorize": "ログイン",
     "reconnect": "再認証",
-    "accountHint": "制作内容は Domery に送信され、クレジットを消費する場合があります。",
+    "accountHint": "制作内容は Axirow に送信され、クレジットを消費する場合があります。",
     "pending": "制作中",
     "located": "動画が完成しました",
     "error": "接続失敗",
@@ -97,7 +103,13 @@
     "packagingHint": "最終確認待ち",
     "shortPreview": "プレビューのみ",
     "edit": "編集とダウンロード",
-    "connectedHint": "動画とプロジェクトはクラウドに保存され、生成にクレジットを使う場合があります。"
+    "connectedHint": "動画とプロジェクトはクラウドに保存され、生成にクレジットを使う場合があります。",
+    "recovered": "動画を復元しました",
+    "recoveredHint": "クラウドの最終処理でエラーが発生しました。保存済みの動画を再生成せずに再生できます。",
+    "failedHint": "完成動画を確認できません。再送信の前に元の会話をご確認ください。",
+    "waiting": "プロジェクトファイルを待機中",
+    "longWait": "クラウドで処理中です。まだファイルはありません。再送信は不要です。",
+    "checked": "最終確認"
   },
   "ko": {
     "language": "ko",
@@ -108,7 +120,7 @@
     "login": "로그인 필요",
     "authorize": "로그인",
     "reconnect": "다시 인증",
-    "accountHint": "요청이 Domery로 전송되며 크레딧이 사용될 수 있습니다.",
+    "accountHint": "요청이 Axirow로 전송되며 크레딧이 사용될 수 있습니다.",
     "pending": "제작 중",
     "located": "영상 준비 완료",
     "error": "연결 실패",
@@ -147,7 +159,13 @@
     "packagingHint": "최종 확인 대기 중",
     "shortPreview": "미리보기 전용",
     "edit": "편집 및 다운로드",
-    "connectedHint": "영상과 프로젝트는 클라우드에 저장되며 생성 시 크레딧이 사용될 수 있습니다."
+    "connectedHint": "영상과 프로젝트는 클라우드에 저장되며 생성 시 크레딧이 사용될 수 있습니다.",
+    "recovered": "영상 복구 완료",
+    "recoveredHint": "클라우드 마무리 중 오류가 발생했지만 영상이 저장되었습니다. 다시 생성하지 않고 재생할 수 있습니다.",
+    "failedHint": "완성본을 확인할 수 없습니다. 다시 요청하기 전에 원래 대화를 확인하세요.",
+    "waiting": "프로젝트 파일 대기 중",
+    "longWait": "클라우드에서 처리 중입니다. 아직 파일이 없습니다. 다시 요청할 필요가 없습니다.",
+    "checked": "마지막 확인"
   },
   "es": {
     "language": "es",
@@ -158,7 +176,7 @@
     "login": "Inicia sesión",
     "authorize": "Iniciar sesión",
     "reconnect": "Volver a conectar",
-    "accountHint": "La solicitud se envía a Domery y puede consumir créditos.",
+    "accountHint": "La solicitud se envía a Axirow y puede consumir créditos.",
     "pending": "En producción",
     "located": "Vídeo listo",
     "error": "Error de conexión",
@@ -197,7 +215,13 @@
     "packagingHint": "Esperando confirmación",
     "shortPreview": "Solo vista previa",
     "edit": "Editar y descargar",
-    "connectedHint": "Los vídeos y proyectos se guardan en la nube. La generación puede consumir créditos."
+    "connectedHint": "Los vídeos y proyectos se guardan en la nube. La generación puede consumir créditos.",
+    "recovered": "Vídeo recuperado",
+    "recoveredHint": "Error al finalizar en la nube. El vídeo está guardado y se puede reproducir sin volver a generarlo.",
+    "failedHint": "No se pudo confirmar el vídeo. Revisa el chat original antes de reenviar.",
+    "waiting": "Esperando archivos",
+    "longWait": "El proceso sigue en la nube. Aún no hay archivos. No reenvíes la solicitud.",
+    "checked": "Última comprobación"
   },
   "fr": {
     "language": "fr",
@@ -208,7 +232,7 @@
     "login": "Connexion requise",
     "authorize": "Se connecter",
     "reconnect": "Se reconnecter",
-    "accountHint": "La demande est envoyée à Domery et peut consommer des crédits.",
+    "accountHint": "La demande est envoyée à Axirow et peut consommer des crédits.",
     "pending": "En production",
     "located": "Vidéo prête",
     "error": "Échec de connexion",
@@ -247,7 +271,13 @@
     "packagingHint": "En attente de confirmation",
     "shortPreview": "Aperçu uniquement",
     "edit": "Modifier et télécharger",
-    "connectedHint": "Les vidéos et projets sont enregistrés dans le cloud. La génération peut consommer des crédits."
+    "connectedHint": "Les vidéos et projets sont enregistrés dans le cloud. La génération peut consommer des crédits.",
+    "recovered": "Vidéo récupérée",
+    "recoveredHint": "Erreur en fin de traitement. La vidéo est enregistrée et peut être lue sans relancer la génération.",
+    "failedHint": "Export non confirmé. Consultez la conversation d’origine avant de renvoyer la demande.",
+    "waiting": "En attente des fichiers",
+    "longWait": "Traitement en cours dans le cloud. Aucun fichier pour le moment. Inutile de renvoyer la demande.",
+    "checked": "Dernière vérification"
   },
   "de": {
     "language": "de",
@@ -258,7 +288,7 @@
     "login": "Anmeldung erforderlich",
     "authorize": "Anmelden",
     "reconnect": "Erneut anmelden",
-    "accountHint": "Die Anfrage geht an Domery und kann Guthaben verbrauchen.",
+    "accountHint": "Die Anfrage geht an Axirow und kann Guthaben verbrauchen.",
     "pending": "In Arbeit",
     "located": "Video fertig",
     "error": "Verbindung fehlgeschlagen",
@@ -297,7 +327,13 @@
     "packagingHint": "Warte auf Bestätigung",
     "shortPreview": "Nur Vorschau",
     "edit": "Bearbeiten und herunterladen",
-    "connectedHint": "Videos und Projekte werden in der Cloud gespeichert. Die Erstellung kann Guthaben verbrauchen."
+    "connectedHint": "Videos und Projekte werden in der Cloud gespeichert. Die Erstellung kann Guthaben verbrauchen.",
+    "recovered": "Video wiederhergestellt",
+    "recoveredHint": "Fehler beim Abschluss in der Cloud. Das Video ist gespeichert und kann direkt abgespielt werden.",
+    "failedHint": "Export nicht bestätigt. Vor erneutem Senden den ursprünglichen Chat prüfen.",
+    "waiting": "Warten auf Projektdateien",
+    "longWait": "Die Cloud arbeitet noch. Noch keine Dateien vorhanden. Bitte nicht erneut senden.",
+    "checked": "Zuletzt geprüft"
   },
   "pt": {
     "language": "pt",
@@ -308,7 +344,7 @@
     "login": "Login necessário",
     "authorize": "Entrar",
     "reconnect": "Reconectar",
-    "accountHint": "O pedido é enviado à Domery e pode consumir créditos.",
+    "accountHint": "O pedido é enviado à Axirow e pode consumir créditos.",
     "pending": "Em produção",
     "located": "Vídeo pronto",
     "error": "Falha na conexão",
@@ -347,7 +383,13 @@
     "packagingHint": "Aguardando confirmação",
     "shortPreview": "Somente prévia",
     "edit": "Editar e baixar",
-    "connectedHint": "Vídeos e projetos ficam na nuvem. A geração pode consumir créditos."
+    "connectedHint": "Vídeos e projetos ficam na nuvem. A geração pode consumir créditos.",
+    "recovered": "Vídeo recuperado",
+    "recoveredHint": "Erro ao finalizar na nuvem. O vídeo foi salvo e pode ser reproduzido sem gerar de novo.",
+    "failedHint": "Exportação não confirmada. Confira a conversa original antes de reenviar.",
+    "waiting": "Aguardando arquivos",
+    "longWait": "O processamento continua na nuvem. Ainda não há arquivos. Não é necessário reenviar.",
+    "checked": "Última verificação"
   },
   "ru": {
     "language": "ru",
@@ -358,7 +400,7 @@
     "login": "Требуется вход",
     "authorize": "Войти",
     "reconnect": "Войти снова",
-    "accountHint": "Запрос отправляется в Domery и может расходовать кредиты.",
+    "accountHint": "Запрос отправляется в Axirow и может расходовать кредиты.",
     "pending": "В работе",
     "located": "Видео готово",
     "error": "Ошибка подключения",
@@ -397,7 +439,13 @@
     "packagingHint": "Ожидание подтверждения",
     "shortPreview": "Только фрагмент",
     "edit": "Изменить и скачать",
-    "connectedHint": "Видео и проекты хранятся в облаке. Создание может расходовать кредиты."
+    "connectedHint": "Видео и проекты хранятся в облаке. Создание может расходовать кредиты.",
+    "recovered": "Видео восстановлено",
+    "recoveredHint": "Сбой на последнем этапе. Видео сохранено и доступно для просмотра без повторной генерации.",
+    "failedHint": "Видео не подтверждено. Перед повторной отправкой проверьте исходный чат.",
+    "waiting": "Ожидание файлов проекта",
+    "longWait": "Обработка в облаке продолжается. Файлов пока нет. Повторная отправка не нужна.",
+    "checked": "Последняя проверка"
   },
   "id": {
     "language": "id",
@@ -408,7 +456,7 @@
     "login": "Perlu masuk",
     "authorize": "Masuk",
     "reconnect": "Hubungkan ulang",
-    "accountHint": "Permintaan dikirim ke Domery dan dapat menggunakan kredit.",
+    "accountHint": "Permintaan dikirim ke Axirow dan dapat menggunakan kredit.",
     "pending": "Sedang dibuat",
     "located": "Video siap",
     "error": "Koneksi gagal",
@@ -447,7 +495,13 @@
     "packagingHint": "Menunggu konfirmasi",
     "shortPreview": "Hanya pratinjau",
     "edit": "Edit dan unduh",
-    "connectedHint": "Video dan proyek disimpan di cloud. Pembuatan video dapat menggunakan kredit."
+    "connectedHint": "Video dan proyek disimpan di cloud. Pembuatan video dapat menggunakan kredit.",
+    "recovered": "Video dipulihkan",
+    "recoveredHint": "Terjadi kesalahan di tahap akhir. Video tersimpan dan dapat diputar tanpa membuat ulang.",
+    "failedHint": "Video belum terkonfirmasi. Periksa percakapan awal sebelum mengirim ulang.",
+    "waiting": "Menunggu berkas proyek",
+    "longWait": "Proses di cloud masih berjalan. Belum ada berkas. Tidak perlu mengirim ulang.",
+    "checked": "Terakhir diperiksa"
   },
   "vi": {
     "language": "vi",
@@ -458,7 +512,7 @@
     "login": "Cần đăng nhập",
     "authorize": "Đăng nhập",
     "reconnect": "Kết nối lại",
-    "accountHint": "Yêu cầu được gửi đến Domery và có thể tốn tín dụng.",
+    "accountHint": "Yêu cầu được gửi đến Axirow và có thể tốn tín dụng.",
     "pending": "Đang sản xuất",
     "located": "Video đã sẵn sàng",
     "error": "Lỗi kết nối",
@@ -497,6 +551,12 @@
     "packagingHint": "Chờ xác nhận",
     "shortPreview": "Chỉ xem trước",
     "edit": "Sửa và tải xuống",
-    "connectedHint": "Video và dự án được lưu trên đám mây. Việc tạo video có thể tốn tín dụng."
+    "connectedHint": "Video và dự án được lưu trên đám mây. Việc tạo video có thể tốn tín dụng.",
+    "recovered": "Đã khôi phục video",
+    "recoveredHint": "Lỗi ở bước cuối trên đám mây. Video đã lưu, có thể phát mà không cần tạo lại.",
+    "failedHint": "Chưa xác nhận được video. Hãy kiểm tra cuộc trò chuyện gốc trước khi gửi lại.",
+    "waiting": "Đang chờ tệp dự án",
+    "longWait": "Đám mây vẫn đang xử lý. Chưa có tệp. Không cần gửi lại.",
+    "checked": "Kiểm tra lần cuối"
   }
 }

@@ -8,7 +8,7 @@ import controls from "@data-ai-platform/dsh-plugin-sdk/controls";
 import { version } from "../package.json";
 import history from "../release-notes.json";
 import translations from "./languages.json";
-import icon from "./video-icon.png";
+import icon from "../assets/video.png";
 import { useState, useEffect, useRef } from "react";
 import zh from "../locale/zh.json";
 import en from "../locale/en.json";
@@ -88,7 +88,7 @@ function SettingsAccount({ t }) {
 }
 const route = "/api/dsh-ai-video-generator/cloud";
 const link = (id: string) =>
-  "https://domery.ai/ai-chat?conversation=" + encodeURIComponent(id);
+  "https://axirow.ai/ai-chat?conversation=" + encodeURIComponent(id);
 const call = (action: string, data = {}) =>
   fetch(route, {
     method: "POST",
@@ -180,7 +180,7 @@ function Account({ t, force = false, onDone }) {
       set("checking");
       const r = await call("login", { locale: t.host("language") });
       const { authorizeUrl } = await r.json();
-      if (!authorizeUrl?.startsWith("https://domery.ai/connect/authorize?"))
+      if (!authorizeUrl?.startsWith("https://axirow.ai/connect/authorize?"))
         throw Error();
       setUrl(authorizeUrl);
       set("authorizing");
@@ -357,19 +357,21 @@ function clock(n: number) {
   const s = Math.max(0, Math.floor(n));
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
-function Progress({ t, stage, startedAt }) {
+function Progress({ t, stage, startedAt, checkedAt }) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     if (!startedAt) return;
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, [startedAt]);
+  const longWait =
+    checkedAt && now - startedAt >= 120000 && stage === "submitted";
   const stages = ["submitted", "composing", "review", "packaging"];
   const index = Math.max(0, stages.indexOf(stage));
   return (
     <div style={{ padding: "2px 16px 18px" }}>
       <div style={{ ...row, padding: "0 0 10px" }}>
-        <strong>{t(stages[index])}</strong>
+        <strong>{t(longWait ? "waiting" : stages[index])}</strong>
         {startedAt && (
           <span style={{ ...subtle, fontVariantNumeric: "tabular-nums" }}>
             {t("elapsed")} {clock((now - startedAt) / 1000)}
@@ -394,7 +396,14 @@ function Progress({ t, stage, startedAt }) {
           />
         ))}
       </div>
-      <div style={{ ...subtle, marginTop: 9 }}>{t(stages[index] + "Hint")}</div>
+      <div style={{ ...subtle, marginTop: 9 }}>
+        {t(longWait ? "longWait" : stages[index] + "Hint")}
+      </div>
+      {checkedAt && (
+        <div style={{ ...subtle, marginTop: 5 }}>
+          {t("checked")} · {new Date(checkedAt).toLocaleTimeString(t.lang)}
+        </div>
+      )}
     </div>
   );
 }
@@ -424,7 +433,9 @@ function Card({ meta, t: host }) {
           timer = setTimeout(poll, 10000);
           return;
         }
-        update(data.state ? data : { state: "error" });
+        update(
+          data.state ? { ...data, checkedAt: Date.now() } : { state: "error" },
+        );
         if (data.state === "pending") {
           if (Date.now() - since < 3600000) timer = setTimeout(poll, 20000);
           else update({ state: "paused" });
@@ -491,13 +502,18 @@ function Card({ meta, t: host }) {
                 background: ready ? "#20b785" : busy ? "#daa135" : "#9299aa",
               }}
             />
-            {t(state)}
+            {t(job.recovered ? "recovered" : state)}
           </span>
         </div>
         {ready ? (
           <Film t={t} id={id} mid={mid} />
         ) : state === "pending" ? (
-          <Progress stage={job.stage} t={t} startedAt={meta.startedAt} />
+          <Progress
+            stage={job.stage}
+            t={t}
+            startedAt={meta.startedAt}
+            checkedAt={job.checkedAt}
+          />
         ) : null}
         <div
           style={{
@@ -513,7 +529,13 @@ function Card({ meta, t: host }) {
                   {specs || t("videoTitle")}
                 </div>
                 <div style={{ ...subtle, marginTop: 3 }}>
-                  {t(job.project ? "withProject" : "preview")}
+                  {t(
+                    job.recovered
+                      ? "recoveredHint"
+                      : job.project
+                        ? "withProject"
+                        : "preview",
+                  )}
                 </div>
               </>
             ) : (
@@ -538,11 +560,13 @@ function Card({ meta, t: host }) {
                     : t(
                         job.reason === "modelUnavailable"
                           ? "modelUnavailable"
-                          : busy
-                            ? "auto"
-                            : id
-                              ? "checkOnline"
-                              : "checkSubmission",
+                          : state === "failed" || state === "unresolved"
+                            ? "failedHint"
+                            : busy
+                              ? "auto"
+                              : id
+                                ? "checkOnline"
+                                : "checkSubmission",
                       )}
                 </div>
               </>
@@ -562,7 +586,7 @@ function Card({ meta, t: host }) {
           <a
             target="_blank"
             rel="noopener noreferrer"
-            href={id ? link(id) : "https://domery.ai/ai-chat"}
+            href={id ? link(id) : "https://axirow.ai/ai-chat"}
             style={{
               ...button,
               justifyContent: "center",
