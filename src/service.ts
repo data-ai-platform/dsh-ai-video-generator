@@ -1,3 +1,4 @@
+import { videoActivity } from "./activity.ts";
 import { readFile } from "node:fs/promises";
 import { DomeryApiError, makeDomeryApi } from "./api.ts";
 import { base, settings } from "./config.ts";
@@ -40,7 +41,11 @@ function json(value: unknown, code = 200) {
     headers: { "cache-control": "no-store" },
   });
 }
-export function handlers(auth: ReturnType<typeof account>) {
+export function handlers(
+  auth: ReturnType<typeof account>,
+  jobs = videoActivity(),
+  maintain?: (input: unknown) => Promise<unknown>,
+) {
   const clips = new Map<string, Promise<Buffer>>();
   return async (request: Request) => {
     if (
@@ -49,13 +54,30 @@ export function handlers(auth: ReturnType<typeof account>) {
     )
       return json({}, 415);
     try {
-      const { action, id, mid, locale } = await request.json();
-      if (action === "login")
-        return json(await auth.login(locale === "zh" ? "zh" : "en"));
-      if (action === "account") return json(await auth.status());
+      const input = await request.json();
+      const { action, id, mid, locale } = input;
+      if (action === "maintenance")
+        return maintain ? json(await maintain(input)) : json({}, 503);
+      if (action === "login") {
+        const response = await jobs.during(() =>
+          auth.login(locale === "zh" ? "zh" : "en"),
+        );
+        jobs.hold("login", 610000);
+        return json(response);
+      }
+      if (action === "account") {
+        const account = await auth.status();
+        if (account.status !== "pending") jobs.release("login");
+        return json(account);
+      }
       if (!valid(id) || !valid(mid)) return json({}, 400);
-      if (action === "status")
-        return json(await status(id, mid, request.signal));
+      if (action === "status") {
+        return await jobs.during(async () => {
+          const data = await status(id, mid, request.signal);
+          jobs.observe(id, mid, data.state);
+          return json(data);
+        });
+      }
       if (action === "preview") {
         const key = id + ":" + mid;
         if (!clips.has(key)) {
@@ -67,7 +89,7 @@ export function handlers(auth: ReturnType<typeof account>) {
               .finally(() => clips.delete(key)),
           );
         }
-        const bytes = await clips.get(key);
+        const bytes = await jobs.during(() => clips.get(key)!);
         if (!bytes || bytes.length > 5 * 1024 ** 2) return json({}, 413);
         return new Response(new Uint8Array(bytes), {
           headers: {

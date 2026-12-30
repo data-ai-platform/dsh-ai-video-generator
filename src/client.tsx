@@ -1,3 +1,13 @@
+import { createPluginUpdates } from "@data-ai-platform/dsh-plugin-sdk/client";
+import {
+  detectUi,
+  locales,
+  supported,
+} from "@data-ai-platform/dsh-plugin-sdk/i18n";
+import controls from "@data-ai-platform/dsh-plugin-sdk/controls";
+import { version } from "../package.json";
+import history from "../release-notes.json";
+import translations from "./languages.json";
 import icon from "./video-icon.png";
 import { useState, useEffect, useRef } from "react";
 import zh from "../locale/zh.json";
@@ -5,6 +15,77 @@ import en from "../locale/en.json";
 
 export const name = "dsh-ai-video-generator";
 export const inject = ["slots", "locale"];
+const { startUpdates, registerHome, Preferences, Version, usePluginView } =
+  createPluginUpdates({
+    name,
+    version,
+    history,
+    label: "AI Video Generator",
+    icon,
+  });
+
+function useLanguage(host, question = "", scope = "") {
+  const auto = question ? detectUi(question) : host("language");
+  const key = name + ".display." + scope;
+  const [choice, setChoice] = useState(() => {
+    try {
+      const value = scope && localStorage.getItem(key);
+      return supported(value) ? value : "";
+    } catch {
+      return "";
+    }
+  });
+  function select(value) {
+    if (value && !supported(value)) return;
+    setChoice(value);
+    try {
+      if (scope) localStorage.setItem(key, value);
+    } catch {}
+  }
+  const lang = choice || (supported(auto) ? auto : "en");
+  const messages =
+    lang === "zh" ? zh.messages : translations[lang] || en.messages;
+  const t = Object.assign(
+    (key: string) => messages[key] || en.messages[key] || key,
+    { lang, choice, select, host },
+  );
+  return t;
+}
+function Language({ t }) {
+  return (
+    <select
+      data-display-language=""
+      value={t.choice}
+      title={controls[t.lang][5]}
+      aria-label={controls[t.lang][5]}
+      onChange={(e) => t.select(e.target.value)}
+      style={{
+        font: "inherit",
+        fontSize: 12,
+        maxWidth: 106,
+        background: "transparent",
+        color: "inherit",
+        border: "1px solid #8e99ac44",
+        borderRadius: 7,
+        padding: 4,
+      }}
+    >
+      <option value="">{controls[t.lang][9]}</option>
+      {Object.entries(locales).map(([id, text]) => (
+        <option value={id} key={id}>
+          {text}
+        </option>
+      ))}
+    </select>
+  );
+}
+function Settings({ host }) {
+  const t = useLanguage(host, "", "settings");
+  return <Preferences t={t} Account={SettingsAccount} />;
+}
+function SettingsAccount({ t }) {
+  return <Account t={t} />;
+}
 const route = "/api/dsh-ai-video-generator/cloud";
 const link = (id: string) =>
   "https://domery.ai/ai-chat?conversation=" + encodeURIComponent(id);
@@ -53,13 +134,15 @@ function VideoHeader({ t }) {
       style={{
         display: "inline-flex",
         alignItems: "center",
+        flexWrap: "wrap",
         gap: 9,
         fontWeight: 650,
         fontSize: 14,
       }}
     >
       <img src={icon} width={32} height={32} alt="" />
-      {t("pluginTitle")}
+      <strong>{t("pluginTitle")}</strong>
+      {t.select && <Language t={t} />}
     </span>
   );
 }
@@ -95,7 +178,7 @@ function Account({ t, force = false, onDone }) {
   async function begin() {
     try {
       set("checking");
-      const r = await call("login", { locale: t("language") });
+      const r = await call("login", { locale: t.host("language") });
       const { authorizeUrl } = await r.json();
       if (!authorizeUrl?.startsWith("https://domery.ai/connect/authorize?"))
         throw Error();
@@ -107,10 +190,10 @@ function Account({ t, force = false, onDone }) {
     }
   }
   return (
-    <section style={shell}>
+    <section style={shell} data-connected={state === "connected"}>
       <div style={row}>
         <VideoHeader t={t} />
-        <span>{t(state)}</span>
+        <span role="status">{t(state)}</span>
       </div>
       <div style={row}>
         <div style={{ maxWidth: 300, ...subtle }}>
@@ -315,7 +398,8 @@ function Progress({ t, stage, startedAt }) {
     </div>
   );
 }
-function Card({ meta, t }) {
+function Card({ meta, t: host }) {
+  const t = useLanguage(host, meta.title, meta.mid);
   const { id, mid } = meta;
   const [job, update] = useState<any>({
     state: meta.state === "located" ? "checking" : meta.state,
@@ -360,6 +444,7 @@ function Card({ meta, t }) {
     };
   }, [id, mid, round]);
   const { state, info } = job;
+  usePluginView(["pending", "checking", "reconnecting"].includes(state));
   if (state === "login")
     return (
       <Account
@@ -380,114 +465,117 @@ function Card({ meta, t }) {
   const specs = info
     ? [
         info.width + " × " + info.height,
-        info.seconds + (t("language") === "zh" ? " 秒" : "s"),
+        info.seconds + (t("language").startsWith("zh") ? " 秒" : "s"),
       ].join(" · ")
     : "";
   return (
-    <section style={shell}>
-      <div style={row}>
-        <VideoHeader t={t} />
-        <span
-          role="status"
-          style={{
-            fontSize: 12,
-            fontWeight: 600,
-            display: "flex",
-            alignItems: "center",
-            gap: 6,
-          }}
-        >
+    <>
+      <section style={shell}>
+        <div style={row}>
+          <VideoHeader t={t} />
           <span
+            role="status"
             style={{
-              height: 7,
-              width: 7,
-              borderRadius: 10,
-              background: ready ? "#20b785" : busy ? "#daa135" : "#9299aa",
-            }}
-          />
-          {t(state)}
-        </span>
-      </div>
-      {ready ? (
-        <Film t={t} id={id} mid={mid} />
-      ) : state === "pending" ? (
-        <Progress stage={job.stage} t={t} startedAt={meta.startedAt} />
-      ) : null}
-      <div
-        style={{
-          ...row,
-          borderTop: ready ? "none" : "1px solid #8e99ac30",
-          gap: 12,
-        }}
-      >
-        <div style={{ flex: "1 1 185px", minWidth: 0 }}>
-          {ready ? (
-            <>
-              <div style={{ fontSize: 14, fontWeight: 600 }}>
-                {specs || t("videoTitle")}
-              </div>
-              <div style={{ ...subtle, marginTop: 3 }}>
-                {t(job.project ? "withProject" : "preview")}
-              </div>
-            </>
-          ) : (
-            <>
-              {title && (
-                <div
-                  style={{
-                    whiteSpace: "nowrap",
-                    textOverflow: "ellipsis",
-                    overflow: "hidden",
-                    fontWeight: 500,
-                    marginBottom: 4,
-                  }}
-                  title={title}
-                >
-                  {title}
-                </div>
-              )}
-              <div style={subtle}>
-                {state === "authorized"
-                  ? null
-                  : t(
-                      job.reason === "modelUnavailable"
-                        ? "modelUnavailable"
-                        : busy
-                          ? "auto"
-                          : id
-                            ? "checkOnline"
-                            : "checkSubmission",
-                    )}
-              </div>
-            </>
-          )}
-        </div>
-        {id && !ready && !busy && (
-          <button
-            style={{ ...button, fontSize: 12 }}
-            onClick={() => {
-              update({ state: "checking" });
-              refresh((x) => x + 1);
+              fontSize: 12,
+              fontWeight: 600,
+              display: "flex",
+              alignItems: "center",
+              gap: 6,
             }}
           >
-            {t("retry")}
-          </button>
-        )}
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href={id ? link(id) : "https://domery.ai/ai-chat"}
+            <span
+              style={{
+                height: 7,
+                width: 7,
+                borderRadius: 10,
+                background: ready ? "#20b785" : busy ? "#daa135" : "#9299aa",
+              }}
+            />
+            {t(state)}
+          </span>
+        </div>
+        {ready ? (
+          <Film t={t} id={id} mid={mid} />
+        ) : state === "pending" ? (
+          <Progress stage={job.stage} t={t} startedAt={meta.startedAt} />
+        ) : null}
+        <div
           style={{
-            ...button,
-            justifyContent: "center",
-            flex: ready ? "1 0 auto" : "0 0 auto",
-            maxWidth: ready ? 310 : 220,
+            ...row,
+            borderTop: ready ? "none" : "1px solid #8e99ac30",
+            gap: 12,
           }}
         >
-          {t(ready ? "open" : "view")} ↗
-        </a>
-      </div>
-    </section>
+          <div style={{ flex: "1 1 185px", minWidth: 0 }}>
+            {ready ? (
+              <>
+                <div style={{ fontSize: 14, fontWeight: 600 }}>
+                  {specs || t("videoTitle")}
+                </div>
+                <div style={{ ...subtle, marginTop: 3 }}>
+                  {t(job.project ? "withProject" : "preview")}
+                </div>
+              </>
+            ) : (
+              <>
+                {title && (
+                  <div
+                    style={{
+                      whiteSpace: "nowrap",
+                      textOverflow: "ellipsis",
+                      overflow: "hidden",
+                      fontWeight: 500,
+                      marginBottom: 4,
+                    }}
+                    title={title}
+                  >
+                    {title}
+                  </div>
+                )}
+                <div style={subtle}>
+                  {state === "authorized"
+                    ? null
+                    : t(
+                        job.reason === "modelUnavailable"
+                          ? "modelUnavailable"
+                          : busy
+                            ? "auto"
+                            : id
+                              ? "checkOnline"
+                              : "checkSubmission",
+                      )}
+                </div>
+              </>
+            )}
+          </div>
+          {id && !ready && !busy && (
+            <button
+              style={{ ...button, fontSize: 12 }}
+              onClick={() => {
+                update({ state: "checking" });
+                refresh((x) => x + 1);
+              }}
+            >
+              {t("retry")}
+            </button>
+          )}
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href={id ? link(id) : "https://domery.ai/ai-chat"}
+            style={{
+              ...button,
+              justifyContent: "center",
+              flex: ready ? "1 0 auto" : "0 0 auto",
+              maxWidth: ready ? 310 : 220,
+            }}
+          >
+            {t(ready ? "open" : "view")} ↗
+          </a>
+        </div>
+      </section>
+      {!busy && <Version t={t} />}
+    </>
   );
 }
 function Tail({ turn, useChat, t }) {
@@ -518,13 +606,15 @@ export function apply(ctx) {
     () => ctx.locale.register(name, { zh: zh.messages, en: en.messages }),
     name + ".locale",
   );
+  registerHome(ctx);
+  ctx.effect(startUpdates, name + ".updates");
   const slots = ctx.slots;
   const register = (slot, opts, component) =>
     slots.inject(slot, () =>
       slots.register({ name: slot, locale: name, ...opts }, component),
     );
   register("plugins.bundle.config", { key: name }, (props) => (
-    <Account t={props.t} />
+    <Settings host={props.t} />
   ));
   register("conversation.chat.turnTail", { id: name + "/video" }, Tail);
   for (const key of ["make_video", "ai_video_status", "domery_video_status"]) {

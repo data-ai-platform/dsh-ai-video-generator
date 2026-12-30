@@ -48,3 +48,4 @@ console.log(
   "bytes",
   pack.integrity,
 );
+await import("./check-card.mjs");

@@ -1,3 +1,8 @@
+import {
+  guardUpdates,
+  maintenance,
+} from "@data-ai-platform/dsh-plugin-sdk/host";
+import { videoActivity } from "./activity.ts";
 import z from "@deepseek-ai/schemastery";
 import { defineTool } from "@deepseek-ai/dsh-tools";
 import { BUNDLED_SKILL_RANK } from "@deepseek-ai/dsh-skill";
@@ -70,6 +75,8 @@ function result(state: string, id?: string, mid?: string, title?: string) {
 }
 export function apply(ctx) {
   const auth = account();
+  const jobs = videoActivity();
+  ctx.effect(() => guardUpdates(jobs.busy), name + ".activity");
   ctx.effect(() => () => auth.dispose(), name + ".auth");
   ctx.inject(["connection"], (scoped) =>
     scoped.effect(() => {
@@ -77,7 +84,7 @@ export function apply(ctx) {
         path: "/api/dsh-ai-video-generator/cloud",
         methods: ["POST"],
         requestBody: "buffered",
-        fetch: handlers(auth),
+        fetch: handlers(auth, jobs, maintenance(name)),
       });
       return () => {
         void dispose();
@@ -116,7 +123,11 @@ export function apply(ctx) {
     ...presentation,
     async execute({ brief }, exec) {
       try {
-        const { id, mid } = await launch(brief, exec.signal);
+        const { id, mid } = await jobs.during(async () => {
+          const job = await launch(brief, exec.signal);
+          jobs.observe(job.id, job.mid, "pending");
+          return job;
+        });
         return result("pending", id, mid, brief.slice(0, 180));
       } catch (e) {
         return result(failure(e));
@@ -133,7 +144,11 @@ export function apply(ctx) {
     ...presentation,
     async execute({ conversation_id: id, message_id: mid }, exec) {
       try {
-        return result((await status(id, mid, exec.signal)).state, id, mid);
+        return await jobs.during(async () => {
+          const data = await status(id, mid, exec.signal);
+          jobs.observe(id, mid, data.state);
+          return result(data.state, id, mid);
+        });
       } catch (e) {
         return result(failure(e));
       }
